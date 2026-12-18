@@ -1,0 +1,15 @@
+metric,de_novo,guided
+Distinct splice junctions,1013126.0,968595.0
+  exact match to GENCODE (%),25.97,28.8
+  slightly-off <=10bp (%),0.48,0.05
+  slightly-off <=10bp (count),4886.0,453.0
+  novel/far (%),73.55,71.15
+FSM transcripts (chain==ref),22224.0,31686.0
+"  5' end offset, median bp",227.0,45.0
+"  5' end offset, mean bp",852.51,389.03
+  5' exact (%),2.54,14.1
+  5' within 10bp (%),6.88,23.14
+"  3' end offset, median bp",732.0,97.0
+"  3' end offset, mean bp",1657.83,1048.97
+  3' exact (%),6.12,16.28
+  3' within 10bp (%),19.98,36.19

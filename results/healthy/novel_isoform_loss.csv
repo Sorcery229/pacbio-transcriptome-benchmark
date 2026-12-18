@@ -1,0 +1,6 @@
+metric,value
+"Novel multi-sample intron chains (K>=2, de novo)",1688171.0
+  recovered by guided merge,106195.0
+  recovered by guided (%),6.29
+  LOST by guided merge,1581976.0
+  LOST by guided (%),93.71

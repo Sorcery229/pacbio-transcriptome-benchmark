@@ -1,0 +1,5 @@
+,total_transcripts,FSM_pct,FSM+ISM_pct,known_assoc_pct,genic_intron_pct,antisense_pct,intergenic_pct
+stringtie_default,592085,4.1,4.4,35.1,6.5,31.7,16.5
+stringtie_strict,330416,5.1,5.5,27.1,10.6,26.0,27.5
+occurrence_k2,4992394,3.1,12.1,27.2,43.9,15.4,7.1
+occurrence_k3,3203964,3.9,13.6,27.5,46.0,13.8,6.1

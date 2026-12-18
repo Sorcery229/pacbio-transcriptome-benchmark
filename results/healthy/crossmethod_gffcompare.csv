@@ -1,0 +1,5 @@
+method,query_transcripts,loci,IC_sensitivity,IC_precision,Tx_sensitivity,Tx_precision,Intron_sensitivity,Intron_precision,matching_intron_chains,matching_transcripts,novel_loci_pct,missed_loci_pct,IC_F1,Tx_F1
+StringTie de novo (default),597194,180727,9.8,4.6,8.9,3.8,64.9,25.9,22224,22502,83.1,31.0,6.3,5.3
+StringTie guided (default),575083,181177,14.0,6.8,12.8,5.6,68.9,28.7,31690,32360,81.9,30.4,9.2,7.8
+IsoQuant (cohort union),4786623,459732,71.0,7.4,66.3,3.5,88.0,19.5,160921,167449,93.0,18.4,13.4,6.6
+Intron-chain merge K>=2,5143149,511280,40.6,5.2,38.5,1.9,70.4,28.7,91938,97318,92.2,17.7,9.2,3.6

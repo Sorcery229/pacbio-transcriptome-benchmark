@@ -1,0 +1,6 @@
+Metric (reference-centric),Alla,Ours (329 runs),Ours (count)
+FSM (full-splice match),~40%,51.5%,"130,776 / 254,129"
+ISM (incomplete-splice match),~40%,25.8% (ISM-only),"65,484 / 254,129"
+"Recovered (FSM or ISM, total)",~80%,77.2%,"196,260 / 254,129"
+No splice-match recovery,8% (no overlap),22.8%,"57,869 / 254,129"
+Protein-coding NOT recovered,1% (no overlap),13.9%,"12,482 / 89,610"

@@ -1,0 +1,406 @@
+tissue_or_line,healthy,diseased,non_human_target,unknown,total
+tissue:breast,0,1229,0,0,1229
+unspecified,171,140,2,0,313
+tissue:pbmc,190,11,0,0,201
+cell_line:mcf-7,0,151,0,0,151
+tissue:lymphoblastoid cell lines,32,52,0,0,84
+tissue:meningioma,0,84,0,0,84
+tissue:blood,69,6,0,0,75
+cell_line:hek293t,24,50,0,0,74
+tissue:brain,40,29,0,0,69
+tissue:oral,0,64,0,0,64
+cell_line:dld1,0,64,0,0,64
+cell_line:hct-116,0,60,0,0,60
+cell_line:hela s3,0,48,0,0,48
+cell_line:k562,0,40,0,0,40
+tissue:bone marrow,5,29,0,0,34
+tissue:tongue dorsal,0,0,33,0,33
+tissue:blood or bone marrow,0,31,0,0,31
+tissue:vagina,0,0,31,0,31
+cell_line:hl-60,0,30,0,0,30
+tissue:dorsolateral prefrontal cortex (dlpfc) (ba 8/9),16,14,0,0,30
+cell_line:hela,0,28,0,0,28
+tissue:ips cell line,27,0,0,0,27
+cell_line:ak1,24,0,0,0,24
+tissue:orbital adipose tissue,0,24,0,0,24
+tissue:peripheral blood,16,8,0,0,24
+cell_line:a549,0,22,0,0,22
+tissue:tongue dorsum,0,0,20,0,20
+cell_line:sw480,0,20,0,0,20
+tissue:supragingival dental plaque,0,0,20,0,20
+cell_line:mda-mb-231,0,20,0,0,20
+cell_line:hepg2,0,20,0,0,20
+cell_line:e3 (fragile x ipsc-derived line),0,18,0,0,18
+tissue:-,3,15,0,0,18
+tissue:middle frontal area 46,18,0,0,0,18
+tissue:lung tumor tissue,0,18,0,0,18
+tissue:hipsc-neuron,17,0,0,0,17
+tissue:uterine secretions,0,17,0,0,17
+cell_line:isob11 (fmr1-corrected isogenic line),0,17,0,0,17
+tissue:tumor tissue,0,16,0,0,16
+cell_line:vascular smooth muscle cells,16,0,0,0,16
+source:sescc,0,16,0,0,16
+cell_line:hcc827,0,16,0,0,16
+cell_line:h1,14,2,0,0,16
+tissue:peripheral blood mononuclear cells,15,0,0,0,15
+tissue:ovary,6,9,0,0,15
+cell_line:gm12878,15,0,0,0,15
+tissue:liver,1,11,0,0,12
+cell_line:h358,0,12,0,0,12
+source:cell line,0,12,0,0,12
+cell_line:bxpc3,0,12,0,0,12
+tissue:prostate epithium,0,12,0,0,12
+cell_line:wtc11,12,0,0,0,12
+tissue:whole blood,11,0,0,0,11
+tissue:lymphoblastoid cell line,11,0,0,0,11
+cell_line:tc-32,0,11,0,0,11
+cell_line:hfob 1.19,11,0,0,0,11
+cell_line:hct116,0,11,0,0,11
+tissue:cervix,1,10,0,0,11
+"tissue:adipose tissue, gluteal",10,0,0,0,10
+cell_line:nci-h1975,0,10,0,0,10
+source:embryo,10,0,0,0,10
+tissue:joint capsule,5,5,0,0,10
+cell_line:flp-in t-rex 293 cell line,0,10,0,0,10
+cell_line:a4573,0,9,0,0,9
+cell_line:bcbl-1,0,9,0,0,9
+tissue:testis,9,0,0,0,9
+cell_line:ipsc,9,0,0,0,9
+tissue:ovarian,0,9,0,0,9
+tissue:fecal,0,0,8,0,8
+source:george church,8,0,0,0,8
+source:hsaec wild type,0,8,0,0,8
+tissue:dlpfc_ba46,0,8,0,0,8
+cell_line:hek293xt,6,2,0,0,8
+tissue:gastric signet-ring cell carcinomas tissue,4,4,0,0,8
+tissue:pre b-cell acute lymphoblastic leukemia,0,8,0,0,8
+tissue:embryonic stem cell,8,0,0,0,8
+cell_line:mkl-1,0,8,0,0,8
+tissue:mixed,7,1,0,0,8
+source:lonza,8,0,0,0,8
+source:akata_induced,0,8,0,0,8
+cell_line:hues66,7,0,0,0,7
+tissue:cornea,0,6,0,0,6
+cell_line:bih-scvi113,0,6,0,0,6
+tissue:esophagus,6,0,0,0,6
+tissue:omentum,0,6,0,0,6
+cell_line:pc-9,0,6,0,0,6
+cell_line:hek293 cell line,6,0,0,0,6
+tissue:brain organoid,3,3,0,0,6
+tissue:granulosa cell,3,3,0,0,6
+tissue:human brain,6,0,0,0,6
+cell_line:hepg2-ntcp,0,6,0,0,6
+cell_line:nccit,0,6,0,0,6
+cell_line:hk2,0,6,0,0,6
+source:tcr negative t cells,6,0,0,0,6
+source:rené maehr,6,0,0,0,6
+cell_line:hek-293,2,4,0,0,6
+cell_line:hek293,6,0,0,0,6
+cell_line:pc-3,0,5,0,0,5
+cell_line:koref cell line,5,0,0,0,5
+source:peripheral blood cd4 t cell,5,0,0,0,5
+cell_line:75.11-iw1a12,2,3,0,0,5
+cell_line:nalm6,0,5,0,0,5
+tissue:prefrontal cortex,4,1,0,0,5
+tissue:right cardiac atrium,0,5,0,0,5
+cell_line:300.12-hae11,0,4,0,0,4
+cell_line:gp1.1-sw1b4,0,4,0,0,4
+cell_line:gp1.1-sh1g8,0,4,0,0,4
+cell_line:a2058,0,4,0,0,4
+cell_line:300.12-nwbb7,0,4,0,0,4
+cell_line:a375,0,4,0,0,4
+cell_line:a673,0,4,0,0,4
+tissue:heart,4,0,0,0,4
+tissue:heart left ventricle,1,3,0,0,4
+cell_line:300.12-nw1c7,0,4,0,0,4
+cell_line:300.12-nw1b10,0,4,0,0,4
+cell_line:300.12-hbe10,0,4,0,0,4
+cell_line:300.12-nh1e7,0,4,0,0,4
+cell_line:h1299,0,4,0,0,4
+cell_line:h23,0,4,0,0,4
+cell_line:gp1.1-sw1d8,0,4,0,0,4
+cell_line:gp1.1-wac11,0,4,0,0,4
+cell_line:colo320,0,4,0,0,4
+cell_line:sw620,0,4,0,0,4
+cell_line:dnd41,0,4,0,0,4
+cell_line:reh,0,4,0,0,4
+cell_line:t-all1,0,4,0,0,4
+cell_line:hap1,0,4,0,0,4
+tissue:adrenal gland,2,2,0,0,4
+source:neurons,4,0,0,0,4
+cell_line:zr-75-1,0,4,0,0,4
+cell_line:xmo01,4,0,0,0,4
+cell_line:hcc44,0,4,0,0,4
+cell_line:thp-1,0,4,0,0,4
+cell_line:calu3,0,4,0,0,4
+cell_line:caco-2,0,4,0,0,4
+cell_line:c4-2b,0,4,0,0,4
+cell_line:bxpc-3,0,4,0,0,4
+cell_line:hs 707(a).t,0,4,0,0,4
+cell_line:panc-1,0,4,0,0,4
+cell_line:kolf2.1j -derived,0,4,0,0,4
+cell_line:lncap,0,4,0,0,4
+cell_line:oci-ly7,0,4,0,0,4
+cell_line:mia paca-2,0,4,0,0,4
+cell_line:huh7,0,4,0,0,4
+cell_line:mda-mb-453,0,4,0,0,4
+cell_line:mcf 10a,0,4,0,0,4
+cell_line:ls 174t,0,4,0,0,4
+cell_line:mcf7,0,4,0,0,4
+cell_line:immune,4,0,0,0,4
+tissue:psoas muscle,0,3,0,0,3
+"tissue:mixture - adult brain, fetal brain, heart, liver, pancrease, and placenta (note ovary is present, but in trace amounts)",3,0,0,0,3
+cell_line:hffc6,3,0,0,0,3
+"tissue:muscle, brain, testes",0,3,0,0,3
+tissue:mucosa of descending colon,0,3,0,0,3
+cell_line:nci-h1299,0,3,0,0,3
+cell_line:heg2,0,3,0,0,3
+cell_line:75.11-ih1a8,0,3,0,0,3
+cell_line:rpmi 8226 plasmacytoma cell line,0,3,0,0,3
+cell_line:75.11-ih1a4,0,3,0,0,3
+cell_line:75.11-ih1a5,0,3,0,0,3
+cell_line:75.11-iw1f3,0,3,0,0,3
+tissue:fetal brain,3,0,0,0,3
+tissue:induced pluripotent stem cell,3,0,0,0,3
+tissue:lung tumor,0,3,0,0,3
+tissue:tenosynovial giant cell tumor,0,3,0,0,3
+cell_line:f13505-i1b10,0,3,0,0,3
+cell_line:f13505-ndg11,0,3,0,0,3
+cell_line:f13505-nea11,0,3,0,0,3
+"tissue:cerebellum, muscle and tissue",0,3,0,0,3
+tissue:cell lines,0,3,0,0,3
+tissue:heart right ventricle,0,3,0,0,3
+cell_line:75.11-iw1g8,0,3,0,0,3
+tissue:cell line,0,3,0,0,3
+cell_line:h441 (htb-174),0,3,0,0,3
+cell_line:gm24385,3,0,0,0,3
+"tissue:cerebellum, heart, muscle",0,3,0,0,3
+tissue:aorta,0,3,0,0,3
+source:iec,0,0,0,3,3
+tissue:b-lymphocyte,3,0,0,0,3
+source:leukemia,0,3,0,0,3
+source:peripheral blood mononuclear cells(pbmcs),0,3,0,0,3
+tissue:posterior vena cava,0,3,0,0,3
+tissue:tonsil,3,0,0,0,3
+cell_line:300.12-hcb8,0,3,0,0,3
+cell_line:f13505-s2a3,0,3,0,0,3
+cell_line:s0730,2,0,0,0,2
+cell_line:hensc_1,2,0,0,0,2
+cell_line:skbr3,0,2,0,0,2
+cell_line:chm13htert,0,2,0,0,2
+cell_line:panc1,0,2,0,0,2
+source:b95-8 d472 lcl,0,2,0,0,2
+cell_line:tissue,0,2,0,0,2
+cell_line:vcap,0,2,0,0,2
+cell_line:51069,2,0,0,0,2
+cell_line:51064,2,0,0,0,2
+cell_line:51076,2,0,0,0,2
+cell_line:12442,2,0,0,0,2
+cell_line:50698,2,0,0,0,2
+cell_line:50975,2,0,0,0,2
+cell_line:51048,2,0,0,0,2
+cell_line:12468,2,0,0,0,2
+cell_line:hepg2.2.15,0,2,0,0,2
+cell_line:id7,2,0,0,0,2
+cell_line:nci-h1688,0,2,0,0,2
+cell_line:hct116 human colorectal carcinoma cell line,0,2,0,0,2
+cell_line:ii-18,0,2,0,0,2
+"cell_line:jurkat, clone e6-1",0,2,0,0,2
+cell_line:id6,2,0,0,0,2
+cell_line:51061,2,0,0,0,2
+tissue:right lobe of liver,0,2,0,0,2
+cell_line:6936,2,0,0,0,2
+cell_line:12462_c7,2,0,0,0,2
+cell_line:12461,2,0,0,0,2
+cell_line:hbcc_846,2,0,0,0,2
+cell_line:hbcc_3134,2,0,0,0,2
+cell_line:hbcc_859,2,0,0,0,2
+cell_line:gm19078,2,0,0,0,2
+cell_line:300_nwbb7,2,0,0,0,2
+cell_line:hbcc_2543,2,0,0,0,2
+cell_line:hbcc_1111,2,0,0,0,2
+cell_line:hbcc_1887,2,0,0,0,2
+tissue:cardiac septum,0,2,0,0,2
+tissue:frontal lobe,2,0,0,0,2
+cell_line:gm12892,2,0,0,0,2
+cell_line:hbcc_2542,2,0,0,0,2
+source:primary human stellate cells,0,2,0,0,2
+cell_line:hbcc_1314,2,0,0,0,2
+cell_line:hensc_2,2,0,0,0,2
+cell_line:h9,0,2,0,0,2
+cell_line:2021_51,2,0,0,0,2
+cell_line:274,2,0,0,0,2
+tissue:plasma,2,0,0,0,2
+cell_line:2021_119,2,0,0,0,2
+tissue:left cardiac atrium,0,2,0,0,2
+cell_line:7375,2,0,0,0,2
+cell_line:13505,2,0,0,0,2
+tissue:upper lobe of right lung,0,2,0,0,2
+cell_line:f0510-2d2h1,2,0,0,0,2
+tissue:human retinal organoid,0,2,0,0,2
+tissue:left lung,0,2,0,0,2
+tissue:hippocampus,2,0,0,0,2
+tissue:ipsc retinal pigmented epithelium,2,0,0,0,2
+tissue:lower lobe of right lung,0,2,0,0,2
+tissue:lower lobe of left lung,0,2,0,0,2
+tissue:left colon,0,2,0,0,2
+cell_line:ndb06,2,0,0,0,2
+cell_line:nci-h1975;hcc827;nci-h2228;nci-h146;nci-h69;nci-h211;nci-h526;shp-77,0,2,0,0,2
+cell_line:ml-2,0,2,0,0,2
+cell_line:id2,2,0,0,0,2
+cell_line:hensc_3,2,0,0,0,2
+cell_line:gm23338,2,0,0,0,2
+cell_line:gp1_wac11,2,0,0,0,2
+source:human embryonic stem cells,2,0,0,0,2
+cell_line:7126,2,0,0,0,2
+cell_line:hensc_4,2,0,0,0,2
+tissue:striatum,2,0,0,0,2
+cell_line:nbb_2020-054,1,0,0,0,1
+cell_line:nci-h146,0,1,0,0,1
+cell_line:ncc19,0,1,0,0,1
+cell_line:ncc24,0,1,0,0,1
+cell_line:ncc59,0,1,0,0,1
+cell_line:hescs,1,0,0,0,1
+cell_line:hg02630,0,1,0,0,1
+cell_line:11362_c11,1,0,0,0,1
+tissue:retina,0,1,0,0,1
+tissue:thymus,1,0,0,0,1
+tissue:primary colon cancer,0,1,0,0,1
+tissue:testes,1,0,0,0,1
+cell_line:6734,1,0,0,0,1
+tissue:right ventricle myocardium inferior,0,1,0,0,1
+tissue:right ventricle myocardium superior,0,1,0,0,1
+tissue:skin,1,0,0,0,1
+cell_line:ips-derived hepatic progenitor cells,0,1,0,0,1
+cell_line:im95,0,1,0,0,1
+cell_line:imr-32,0,0,1,0,1
+cell_line:imr-90,1,0,0,0,1
+cell_line:jurkat,0,1,0,0,1
+cell_line:hcc1395,0,1,0,0,1
+cell_line:u251,0,1,0,0,1
+cell_line:u937,0,1,0,0,1
+cell_line:uwa_6904,1,0,0,0,1
+cell_line:wtc-11,1,0,0,0,1
+cell_line:skhep1,0,1,0,0,1
+cell_line:snu1750,0,1,0,0,1
+cell_line:rt112,0,1,0,0,1
+cell_line:shp-77,0,1,0,0,1
+cell_line:ndbb057_6_8,1,0,0,0,1
+cell_line:ndbb057_2_1,1,0,0,0,1
+cell_line:ndbb040_5_3,1,0,0,0,1
+cell_line:ndbb040,1,0,0,0,1
+cell_line:snu719,0,1,0,0,1
+cell_line:snu484,0,1,0,0,1
+cell_line:snu1967,0,1,0,0,1
+cell_line:hemophilia patient derived ipscs,1,0,0,0,1
+cell_line:hek293-frt,0,1,0,0,1
+cell_line:dms53,0,1,0,0,1
+cell_line:nci-h69,0,1,0,0,1
+cell_line:nci-h2228,0,1,0,0,1
+cell_line:nci-h211,0,1,0,0,1
+cell_line:ocum1,0,1,0,0,1
+cell_line:npbb028,1,0,0,0,1
+cell_line:ndbb331_7_4,1,0,0,0,1
+cell_line:ndbb331_5_2,1,0,0,0,1
+cell_line:ndbb265_4_4,1,0,0,0,1
+cell_line:ndbb265_2_5,1,0,0,0,1
+cell_line:ndbb186_6_4,1,0,0,0,1
+cell_line:ndbb186_5_2,1,0,0,0,1
+cell_line:ndbb096_6_2,1,0,0,0,1
+cell_line:ndbb096_1_4,1,0,0,0,1
+cell_line:na12878,1,0,0,0,1
+cell_line:ndbb010_7_5,1,0,0,0,1
+cell_line:ndbb021_4_5,1,0,0,0,1
+cell_line:ndbb021_4_6,1,0,0,0,1
+cell_line:ndbb023_7_8,1,0,0,0,1
+cell_line:ndbb023_2_2,1,0,0,0,1
+cell_line:ndbb024_3_4,1,0,0,0,1
+cell_line:ndbb024_5_6,1,0,0,0,1
+cell_line:nbb_2019-116,1,0,0,0,1
+cell_line:ndbb028_5_8,1,0,0,0,1
+cell_line:na10539,1,0,0,0,1
+cell_line:na10541,1,0,0,0,1
+cell_line:na10543,1,0,0,0,1
+cell_line:nci-h526,0,1,0,0,1
+cell_line:nd30259,0,1,0,0,1
+cell_line:ndbb010_2_1,1,0,0,0,1
+cell_line:lovo,0,1,0,0,1
+cell_line:mj,0,1,0,0,1
+cell_line:mkn1,0,1,0,0,1
+cell_line:huh-7,0,0,1,0,1
+cell_line:htert-rpe1,0,1,0,0,1
+cell_line:htert rpe-1,1,0,0,0,1
+cell_line:bshri_2015-735,1,0,0,0,1
+cell_line:healthy volunteer derived ipscs,1,0,0,0,1
+cell_line:hpde6c7,1,0,0,0,1
+cell_line:ht29,0,1,0,0,1
+cell_line:kijk,0,1,0,0,1
+cell_line:eca109 cells 1,0,1,0,0,1
+tissue:b cells,1,0,0,0,1
+tissue:cortex,1,0,0,0,1
+source:sperm,1,0,0,0,1
+tissue:adult brain,1,0,0,0,1
+cell_line:gm12891,1,0,0,0,1
+cell_line:bjsips,1,0,0,0,1
+tissue:genital skin fibroblasts,0,1,0,0,1
+cell_line:bshri_2015-1401,1,0,0,0,1
+cell_line:bj_sips,1,0,0,0,1
+cell_line:331,1,0,0,0,1
+cell_line:50689,1,0,0,0,1
+cell_line:752,1,0,0,0,1
+cell_line:gm20129,1,0,0,0,1
+cell_line:gm21756,0,1,0,0,1
+cell_line:h727,0,1,0,0,1
+tissue:commercial universal reference rna,1,0,0,0,1
+"tissue:cerebellum, testes, muscle",0,1,0,0,1
+"tissue:cerebellum, testes, muscle and heart",0,1,0,0,1
+"tissue:cerebellum, muscle , heart",0,1,0,0,1
+cell_line:50689_kb,1,0,0,0,1
+cell_line:gm24385 (hg002),1,0,0,0,1
+source:peripheral blood nk cells,1,0,0,0,1
+cell_line:hbcc_2871,1,0,0,0,1
+cell_line:hbcc_1987,1,0,0,0,1
+cell_line:hcc1187,0,1,0,0,1
+source:peripheral blood pan b cells,1,0,0,0,1
+source:lpl,0,0,0,1,1
+source:lpl cd3+,0,0,0,1,1
+source:peripheral blood cd8 t cell,1,0,0,0,1
+source:lpl cd3-,0,0,0,1,1
+tissue:b cell,1,0,0,0,1
+tissue:endothelial,1,0,0,0,1
+cell_line:gene-corrected patient derived ipscs,1,0,0,0,1
+tissue:dorsal root ganglion pooled,1,0,0,0,1
+tissue:frontal cortex,1,0,0,0,1
+tissue:fibroblast,1,0,0,0,1
+tissue:lymph node,0,1,0,0,1
+tissue:hela,0,1,0,0,1
+tissue:mesenteric fat pad,0,1,0,0,1
+tissue:lymphocyte,0,1,0,0,1
+tissue:hepatocellular carcinoma,0,1,0,0,1
+tissue:kidney,0,1,0,0,1
+tissue:k564,0,1,0,0,1
+tissue:human bone marrow blood,0,1,0,0,1
+cell_line:gm03866,0,1,0,0,1
+cell_line:gm02147,0,1,0,0,1
+cell_line:gm01169,0,1,0,0,1
+cell_line:293t,0,1,0,0,1
+cell_line:293,0,0,1,0,1
+tissue:lineage negative cells,1,0,0,0,1
+tissue:t cells,0,1,0,0,1
+tissue:liver metastasis,0,1,0,0,1
+tissue:left ventricle,1,0,0,0,1
+tissue:left ventricle myocardium inferior,0,1,0,0,1
+tissue:left ventricle myocardium superior,0,1,0,0,1
+cell_line:bshri_2015-1431,1,0,0,0,1
+cell_line:bshri_2015-1433,1,0,0,0,1
+cell_line:bshri_2015-280,1,0,0,0,1
+tissue:normal colon mucosa,1,0,0,0,1
+"tissue:normal human esophagus pooled from 18 male/female caucasians,",1,0,0,0,1
+tissue:normal human testis pooled from 39 caucasians,1,0,0,0,1
+tissue:normal human fetal brains pooled from 59 spontaneously aborted male/female caucasian fetuse (catelog num: 636106),1,0,0,0,1
+tissue:total brain reference rna,0,1,0,0,1
+tissue:tumor,0,1,0,0,1
+cell_line:2020_54_1,1,0,0,0,1
+cell_line:2019_50,1,0,0,0,1
+cell_line:1995_78,1,0,0,0,1
+cell_line:1992_30,1,0,0,0,1

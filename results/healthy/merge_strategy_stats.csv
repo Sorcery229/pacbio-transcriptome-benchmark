@@ -1,0 +1,7 @@
+strategy,transcripts,genes,description,pct_of_K1
+stringtie_merge_default,597194,172570.0,StringTie --merge consensus (coverage/TPM logic),4.4
+stringtie_merge_strict,333794,167404.0,StringTie --merge -T 1 -c 2 -f 0.05 (stricter thresholds),2.4
+intronchain_K>=1,13721728,,union: every distinct intron chain in any run,100.0
+intronchain_K>=2,5143149,,chain recurs in >=2 runs (-62% vs K1),37.5
+intronchain_K>=3,3268479,,chain recurs in >=3 runs,23.8
+intronchain_K>=5,1834606,,chain recurs in >=5 runs (-87% vs K1),13.4

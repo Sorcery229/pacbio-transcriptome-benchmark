@@ -1,0 +1,5 @@
+threshold,total_transcripts,multi_exon_chains,mono_exon_loci
+K>=1 (union),4786623,2171802,2614821
+K>=2,1819242,705851,1113391
+K>=3,1146132,484004,662128
+K>=5,634192,317879,316313

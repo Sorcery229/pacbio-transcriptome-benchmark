@@ -1,0 +1,14 @@
+metric,healthy_820,disease_731
+runs_in_merge,812,731
+novel_chains_in_2plus_samples,2106225,1821519
+novel_kept_by_guided,111905,92202
+novel_lost_by_guided,1994320,1729317
+novel_lost_pct,94.69,94.94
+denovo_junctions_exact_pct,24.75,27.30
+denovo_junctions_within10bp_pct,0.48,0.44
+guided_junctions_exact_pct,27.01,29.66
+guided_junctions_within10bp_pct,0.05,0.04
+denovo_fsm_5prime_offset_median_bp,234,202
+denovo_fsm_3prime_offset_median_bp,780,726
+guided_fsm_5prime_offset_median_bp,50,33
+guided_fsm_3prime_offset_median_bp,162,60

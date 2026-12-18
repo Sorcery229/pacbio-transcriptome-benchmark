@@ -1,0 +1,56 @@
+{
+  "coord_accuracy": [
+    {
+      "label": "stringtie_denovo",
+      "distinct_junctions": 1060342,
+      "jn_exact": 262473,
+      "jn_near": 5121,
+      "jn_novel": 792748,
+      "jn_exact_pct": 24.75,
+      "jn_near_pct": 0.48,
+      "jn_novel_pct": 74.76,
+      "fsm_transcripts": 20508,
+      "off5_median": 234,
+      "off5_p90": 2776,
+      "off5_mean": 1210.85,
+      "off3_median": 780,
+      "off3_p90": 4955,
+      "off3_mean": 1971.44,
+      "off5_exact_pct": 2.55,
+      "off3_exact_pct": 6.33,
+      "off5_within10_pct": 6.72,
+      "off3_within10_pct": 19.66
+    },
+    {
+      "label": "stringtie_guided",
+      "distinct_junctions": 1033949,
+      "jn_exact": 279301,
+      "jn_near": 481,
+      "jn_novel": 754167,
+      "jn_exact_pct": 27.01,
+      "jn_near_pct": 0.05,
+      "jn_novel_pct": 72.94,
+      "fsm_transcripts": 29751,
+      "off5_median": 50,
+      "off5_p90": 1415,
+      "off5_mean": 690.64,
+      "off3_median": 162,
+      "off3_p90": 3747,
+      "off3_mean": 1423.1,
+      "off5_exact_pct": 13.5,
+      "off3_exact_pct": 15.34,
+      "off5_within10_pct": 22.44,
+      "off3_within10_pct": 33.96
+    }
+  ],
+  "novel_loss": {
+    "k2_multiexon": 2202872,
+    "k2_novel_chains": 2106225,
+    "novel_recovered_by_guided": 111905,
+    "novel_lost_by_guided": 1994320,
+    "novel_lost_pct": 94.69,
+    "guided_chains_total": 497386
+  },
+  "ref_chains": 225566,
+  "ref_junctions": 404168
+}

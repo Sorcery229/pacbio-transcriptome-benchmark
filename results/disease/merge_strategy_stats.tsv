@@ -1,0 +1,8 @@
+strategy	transcripts	genes
+merged_denovo_default.gtf	506861	178148
+merged_denovo_strict.gtf	303668	173280
+merged_guided_default.gtf	512989	183136
+merged_occurrence_k1.gtf	13439037	13439037
+merged_occurrence_k2.gtf	4359403	4359403
+merged_occurrence_k3.gtf	2439121	2439121
+merged_occurrence_k5.gtf	1206976	1206976
