@@ -119,4 +119,4 @@ The merged GTF files (StringTie-guided, IsoQuant) are gzipped under `pacbio_heal
 
 ## Status
 
-Healthy and disease arms: aligned, assembled (de novo and guided on the same samples), merged, and compared for novel-isoform loss and coordinate accuracy. Still to rerun on the final 820-run healthy merges: SQANTI3, gffcompare cross-method comparison, and the figures. The recount3 junction correction has not been run yet.
+Healthy and disease arms: aligned, assembled (de novo and guided on the same samples), merged, and compared for novel-isoform loss and coordinate accuracy. SQANTI3, gffcompare and all figures have been rerun on the final 820-run healthy merges and the 731-run disease merges (`figures/final_820/`, `results/sqanti_category_counts.csv`, `presentation/PacBio_healthy_benchmark_updated.pptx`). The recount3 junction correction has not been run yet.
