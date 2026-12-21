@@ -1,122 +1,124 @@
-# Annotation-free benchmark of transcriptome recovery from human PacBio long-read RNA-seq
+# Reference bias in transcriptome assembly from human PacBio long-read RNA-seq
 
-This repository holds the **processed results, figures, metadata, and pipeline code** for a large-scale evaluation of how faithfully long-read RNA-seq recovers the human transcriptome, and how much is lost when assembly leans on a reference annotation.
+This repository accompanies the manuscript *[title to be added]*. It contains the sample lists, processed results, figures and code needed to reproduce the analyses.
 
-> **Note on data size.** The raw SRA archives, aligned BAMs, per-run GTFs, and merged transcriptomes are hundreds of GB to multiple TB and are **not** in this repo. They live on the compute cluster (`alina`); see [Where the large data lives](#where-the-large-data-lives). Everything here is small enough to browse on GitHub.
+## Overview
 
----
+Reference catalogs such as GENCODE are used both to build transcript models and to judge them. It is therefore hard to know how much of the transcriptome can be recovered from the data alone, and how much true novelty is discarded when assembly is guided by the reference.
 
-## The question
+We collected all openly available healthy human PacBio long-read RNA-seq runs in the Sequence Read Archive (SRA) and assembled each run twice: de novo and guided by GENCODE. We then merged the runs into one transcriptome per strategy and compared each against GENCODE v46. The same analysis was repeated on a set of cancer and neurodegeneration samples.
 
-Reference catalogs (GENCODE, RefSeq) are used both to build transcript models and to judge them, so it is hard to know how much of the transcriptome is actually recoverable from data, and how much genuine novelty is discarded when assembly is guided by the reference. We assembled nearly all public healthy human PacBio long-read RNA-seq, reconstructed each sample **with and without** the reference, and scored every reconstruction against GENCODE at the intron-chain level.
-
-## Headline results (healthy cohort, 820 runs)
-
-- **Reference-guided assembly discards the vast majority of novel isoforms.** Of **2,106,225** novel intron chains (absent from GENCODE) that de novo assembly supports in **≥2 samples**, guided assembly keeps only **111,905 (5.3%)** and loses **94.7%**. The disease arm gives almost the same figure (**94.9%** lost). (`results/healthy_820/coord_loss_results.json`, `results/healthy_vs_disease_comparison.csv`)
-- **De novo assembly pays for that recall with looser coordinates.** It places a splice site a few bp off a real one on **0.48%** of junctions vs **0.05%** for guided (about 10x; 5,121 vs 481), and its full-splice-match transcript ends drift further from the annotation (median 5′ offset **234 bp** vs **50 bp**; 3′ **780 bp** vs **162 bp**). (`results/healthy_820/coord_loss_results.json`)
-- **Recovery rises with depth.** On the deeper 329-run cohort, **51.5%** of GENCODE transcripts are recovered as exact full-splice matches and **77.2%** as FSM or ISM. (`results/healthy/sqanti_recovery_comparison.csv`)
-- **Cross-method recovery vs GENCODE (intron-chain sensitivity / precision):** StringTie de novo 9.8 / 4.6, StringTie guided 14.0 / 6.8, IsoQuant 71.0 / 7.4. (`results/healthy/crossmethod_gffcompare.csv`, `figures/crossmethod_benchmark.png`)
-- **Requiring recurrence removes single-run artifacts.** Distinct transcripts fall from 18.4M (seen in ≥1 run) to 6.52M at ≥2 runs (-65%) and 2.23M at ≥5 runs (-88%). (`results/healthy_820/merge_strategy_stats.tsv`)
-
-The first two and the last result come from the final 820-run merges (`results/healthy_820/`), with de novo and guided assembly on the same samples. The recovery, cross-method and SQANTI3 tables in `results/healthy/` and the figures were made from the earlier, partial healthy merge (786 de novo / 758 guided runs) and have not yet been rerun on the 820-run set.
-
-## Dataset
-
-From an SRA query (human, PacBio, transcriptomic RNA-seq) of **4,288** unique runs, the funnel to the analysis cohort is:
-
-| Stage | Runs | Dropped |
-|---|---|---|
-| Unique SRA runs | 4,288 | |
-| Classified healthy | 1,131 | disease / tumor / mutant / non-transcriptomic |
-| Openly downloadable | 1,102 | 15 withdrawn, 7 dbGaP, 7 zero-byte |
-| Non-amplicon | 871 | 231 amplicon (targeted, not whole-transcriptome) |
-| **Analysis cohort** | **820** | 51 RIP-seq (PRJNA30709, assay out of scope) |
-
-The cohort spans 44% primary tissue and 56% reference/cell-line material; the most represented tissues are blood/immune (28.5%) and brain/neural (24.6%). See `figures/discovery_funnel.png` and `figures/tissue_coverage.png`.
-
-## Disease extension
-
-A matched disease arm tests whether reference bias is larger where aberrant splicing is expected. **733 disease samples are aligned** (715 cancer + 18 neurodegeneration; the large FTD/ALS cohort PRJNA1390813 is dbGaP-locked and excluded), and 731 gave assemblies. They went through the same assembly, merge and comparison steps as the healthy set.
+## Main findings
 
 | | Healthy (820 runs) | Disease (731 runs) |
 |---|---|---|
-| Novel chains in ≥2 samples | 2,106,225 | 1,821,519 |
-| Kept by guided assembly | 111,905 | 92,202 |
-| **Lost under guidance** | **94.7%** | **94.9%** |
-| Junctions exact (de novo / guided) | 24.8% / 27.0% | 27.3% / 29.7% |
-| Junctions within 10 bp, not exact (de novo / guided) | 0.48% / 0.05% | 0.44% / 0.04% |
-| Median 5′ end offset (de novo / guided) | 234 / 50 bp | 202 / 33 bp |
-| Median 3′ end offset (de novo / guided) | 780 / 162 bp | 726 / 60 bp |
+| Novel intron chains found de novo in 2 or more runs | 2,106,225 | 1,821,519 |
+| Kept by reference-guided assembly | 111,905 (5.3%) | 92,202 (5.1%) |
+| **Lost under reference guidance** | **94.7%** | **94.9%** |
+| Splice junctions exact (de novo / guided) | 24.8% / 27.0% | 27.3% / 29.7% |
+| Junctions within 10 bp of a reference junction, not exact (de novo / guided) | 0.48% / 0.05% | 0.44% / 0.04% |
+| Median 5′ end offset of full splice matches (de novo / guided) | 234 / 50 bp | 202 / 33 bp |
+| Median 3′ end offset of full splice matches (de novo / guided) | 780 / 162 bp | 726 / 60 bp |
 
-Reference guidance discards about 95% of recurrent novel isoforms in both groups; the two are similar, and no statistical test of the difference has been done. Files: `results/healthy_vs_disease_comparison.csv`, `results/disease/coord_loss_results.json`, `results/disease/merge_strategy_stats.tsv`.
+1. **Reference guidance discards most recurrent novel isoforms.** About 95% of novel intron chains that de novo assembly finds in at least two runs are absent from the guided assembly, in both healthy and disease samples.
+2. **De novo assembly is less precise at the coordinate level.** It places splice sites slightly off a reference site about ten times as often as guided assembly, and its transcript ends lie further from the annotation.
+3. **Requiring recurrence across runs removes most single run artifacts.** The pooled set of distinct intron chains falls from 18.4 million (seen in 1 or more runs) to 6.5 million (2 or more runs) and 2.2 million (5 or more runs).
+4. **Intron chain sensitivity and precision against GENCODE (%)**:
 
----
+| Method | Healthy sensitivity / precision | Disease sensitivity / precision |
+|---|---|---|
+| StringTie de novo, merged | 9.1 / 4.1 | 7.6 / 4.5 |
+| StringTie guided, merged | 13.1 / 6.0 | 11.5 / 6.7 |
+| Intron chains in 2 or more runs | 42.7 / 4.4 | 37.6 / 4.5 |
+| IsoQuant (329 deepest runs) | 71.0 / 7.4 | not run |
 
-## Repository layout
+No statistical test of the difference between healthy and disease samples was performed.
+
+## Data
+
+All input data are public and come from the SRA.
+
+**Healthy set.** A search for human PacBio transcriptomic runs returned 4,288 unique runs. Filtering kept 820:
+
+| Step | Runs left | Removed |
+|---|---|---|
+| Human PacBio transcriptomic runs in SRA | 4,288 | |
+| Healthy tissue or normal reference material | 1,131 | 3,157 disease, tumour, mutant or non-transcriptomic |
+| Openly downloadable | 1,102 | 15 withdrawn, 7 dbGaP controlled, 7 empty |
+| Whole transcriptome (not amplicon) | 871 | 231 targeted amplicon |
+| **Analysis set** | **820** | 51 RIP-seq (PRJNA30709) |
+
+The healthy set is 43% primary tissue or donor samples; the rest are cell lines, reference genome lines, iPSC, LCL and ESC samples. Blood and immune cells and brain tissue are the most common sources.
+
+**Disease set.** From 2,274 cancer and neurodegeneration runs, 2,129 were openly downloadable, 841 were whole transcriptome disease samples not already in the healthy set, and 796 remained after removing RIP-seq and runs that could not be converted. 733 runs (715 cancer, 18 neurodegeneration) were aligned and 731 produced assemblies.
+
+## Methods summary
+
+| Step | Tool and version |
+|---|---|
+| Reference | GRCh38 primary assembly, GENCODE v46 |
+| Download | SRA Toolkit 3.1.1 |
+| Alignment | minimap2 2.28 (`-ax splice:hq -uf`), samtools 1.21 |
+| Assembly | StringTie 2.2.1, de novo and GENCODE guided (`-G`) |
+| Merging | `stringtie --merge` (default and strict) and intron chain occurrence merge (`scripts/intronchain_merge.py`, K = 1, 2, 3, 5) |
+| Long-read isoform calling | IsoQuant, on the 329 runs with at least 20,000 de novo transcripts |
+| Comparison to reference | gffcompare 0.12.6, SQANTI3 v6.0.1 |
+| Novel isoform loss and coordinate accuracy | `scripts/coord_and_loss.py` |
+
+Full methods are in the manuscript.
+
+## Repository contents
 
 ```
-data/        Cohort metadata and accession lists (healthy + disease)
-results/
-  healthy/      Benchmark result tables from the earlier partial merge (recovery, cross-method, SQANTI3)
-  healthy_820/  Final 820-run merges: novel-isoform loss, coordinate accuracy, merge sizes
-  disease/      Disease BAM manifest, StringTie summaries, merges and the same comparison
-  healthy_vs_disease_comparison.csv   Side-by-side summary of the two arms
-figures/     Publication-grade figures (PNG)
-docs/        Manuscript drafts (abstract, introduction, methods, results opening)
-scripts/     The exact cluster pipeline code
-presentation/ Slide deck of the healthy benchmark
+data/          Sample lists and metadata
+results/       Result tables
+figures/       Figures
+scripts/       Analysis code
 ```
 
 ### `data/`
-- `healthy_metadata.csv` — canonical per-run metadata for the healthy set (accession, BioProject, platform, library, size, tissue/cell-line fields, study title, health class).
-- `healthy_accessions_whole_transcriptome.txt` — the SRR/ERR/DRR accession list.
-- `per_run_qc_recommendation.csv` — per-run depth tier (EXCLUDE / REVIEW / KEEP / INSPECT) by de novo transcript count; defines the 329-run deep-analysis set.
-- `availability_summary.csv`, `summary_by_tissue_celline.csv` — dataset composition tables.
-- `cancer_cohort.csv` — the **715 processed cancer runs** with full metadata (accession, BioProject, platform, library, size, consent); 78 BioProjects.
-- `neuro_cohort.csv`, `neuro_accessions.txt` — the 18 processed neurodegeneration runs.
-- `disease_cohort_candidates.csv`, `disease_candidate_accessions.txt` — the original disease-arm candidate lists (metadata for the first 635 cancer candidates).
-- `cohort820_runs.txt` — the final 820-run healthy analysis cohort (871 non-amplicon runs minus the 51 RIP-seq runs).
+- `cohort820_runs.txt`: the 820 healthy runs analysed.
+- `healthy_metadata.csv`: metadata for each healthy run (accession, BioProject, platform, library, size, tissue or cell line, study title).
+- `healthy_accessions_whole_transcriptome.txt`: the 871 whole transcriptome healthy runs before RIP-seq removal.
+- `per_run_qc_recommendation.csv`: depth tier of each run, by number of de novo transcripts; defines the 329 runs used for IsoQuant.
+- `cancer_cohort.csv`, `neuro_cohort.csv`, `neuro_accessions.txt`: the disease runs analysed.
+- `disease_cohort_candidates.csv`, `disease_candidate_accessions.txt`: disease candidate runs before filtering.
+- `availability_summary.csv`, `summary_by_tissue_celline.csv`: composition of the healthy set.
 
-### `results/healthy_820/` and `results/disease/`
-- `coord_loss_results.json` — novel-isoform loss under guidance (novel chains in ≥2 samples, kept, lost) and splice-junction / transcript-end accuracy, de novo vs guided.
-- `merge_strategy_stats.tsv`, `merged_occurrence_occurrence_stats.tsv` — transcript and gene counts for each merge (default, strict, guided, occurrence K≥1/2/3/5).
+### `results/`
+- `healthy_vs_disease_comparison.csv`: summary of both sets side by side.
+- `sqanti_category_counts.csv`: SQANTI3 structural category counts for each merged transcriptome, both sets.
+- `healthy_820/`, `disease/`
+  - `coord_loss_results.json`: novel isoform loss under guidance and splice junction and transcript end accuracy.
+  - `merge_strategy_stats.tsv`, `merged_occurrence_occurrence_stats.tsv`: transcript and gene counts for each merge.
+- `disease/`: also `disease_bam_manifest.tsv` and per-run StringTie summaries.
+- `healthy/`: IsoQuant results, cohort coverage by tissue, source type and platform, and supporting tables.
 
-### `results/healthy/`
-- `crossmethod_gffcompare.csv` — intron-chain and transcript sensitivity/precision of each method vs GENCODE.
-- `sqanti_recovery_comparison.csv` — FSM/ISM recovery of GENCODE transcripts (deep cohort).
-- `merge_strategy_stats.csv` — transcript/gene counts for each merge strategy (default, strict, occurrence K≥1/2/3/5).
-- `sqanti_merged_summary.csv`, `sqanti_merged_categories_pct.csv`, `sqanti_merged_categories_counts.csv` — SQANTI3 structural category mix per merge.
-- `coord_accuracy.csv` — splice-junction and transcript-end accuracy, de novo vs guided.
-- `novel_isoform_loss.csv` — novel multi-sample isoforms retained vs lost under guidance.
-- `tissue_coverage.csv`, `source_type_coverage.csv`, `platform_coverage.csv` — cohort coverage breakdowns.
+### `figures/final_820/`
+Data funnels (`funnel.png`, `funnel_disease.png`), runs per tool and depth tiers (`tool_counts*.png`), per-run de novo vs guided yield (`fig_guided_vs_denovo*.png`), cross-method benchmark (`crossmethod_benchmark*.png`), SQANTI3 categories (`sqanti_merged_categories*.png`), coordinate accuracy and novel isoform loss (`denovo_vs_guided_accuracy*.png`), and the healthy vs disease comparison (`healthy_vs_disease.png`). Files ending in `_disease` are for the disease set.
 
-### `figures/`
-`discovery_funnel.png`, `tissue_coverage.png`, `per_tool_counts.png` (runs through each tool + depth tiers), `crossmethod_benchmark.png`, `sqanti_merged_categories.png`, `denovo_vs_guided_accuracy.png`, `guided_vs_denovo_recovery.png`, and three QC figures (`qc_*.png`).
+### `scripts/`
+- `run_pipeline.sh`: per-run download, conversion, alignment, sorting and indexing.
+- `stringtie_denovo.sh`, `stringtie_batch.sh`, `stringtie_disease.sh`: per-run de novo and guided assembly.
+- `stage_merge_820.sh`, `stage_merge_disease.sh`, `stage_merge.sh`, `intronchain_merge.py`: merging.
+- `run_isoquant_worker.sh`, `stage_isoquant_agg.sh`: IsoQuant.
+- `stage_crosscompare.sh`, `stage_sqanti_merged.sh`: gffcompare and SQANTI3.
+- `coord_and_loss.py`, `coord_and_loss_disease.py`: novel isoform loss and coordinate accuracy.
 
-### `scripts/` (the exact cluster pipeline)
-- `run_pipeline.sh` — per-run: prefetch → fasterq-dump → minimap2 (`-ax splice:hq -uf`) → samtools sort/index → delete intermediates.
-- `stringtie_denovo.sh`, `stringtie_batch.sh` (guided, `-G`), `stringtie_disease.sh` — per-run assembly.
-- `stage_merge.sh`, `stage_merge_disease.sh`, `stage_merge_820.sh`, `intronchain_merge.py` — cohort merges (default, strict, occurrence K); `stage_merge_820.sh` builds the final healthy merges on the 820-run list and runs the comparison.
-- `stage_sqanti_merged.sh`, `stage_crosscompare.sh`, `stage_isoquant_agg.sh`, `run_isoquant_worker.sh` — SQANTI3, gffcompare, IsoQuant stages.
-- `coord_and_loss.py`, `coord_and_loss_disease.py` — the coordinate-accuracy and novel-isoform-loss analysis (healthy, disease).
+## Reproducing the analysis
 
-### `docs/`
-`abstract.md`, `introduction.md`, `methods.md`, `results_opening.md` — current manuscript drafts.
+1. Download the runs listed in `data/cohort820_runs.txt` (healthy) or the disease lists in `data/`.
+2. Run `scripts/run_pipeline.sh` on each run to produce sorted BAM files.
+3. Assemble each BAM with `scripts/stringtie_denovo.sh` and `scripts/stringtie_batch.sh`.
+4. Merge with `scripts/stage_merge_820.sh` (healthy) or `scripts/stage_merge_disease.sh` (disease).
+5. Compare to GENCODE with `scripts/stage_crosscompare.sh`, `scripts/stage_sqanti_merged.sh` and `scripts/coord_and_loss.py`.
 
----
+Set the input and output folders at the top of each script before running. Aligned reads, per-run assemblies and merged transcriptomes are not included because of their size (several terabytes); they can be regenerated with these scripts.
 
-## Pipeline and tool versions
+## Citation
 
-GRCh38 primary assembly; GENCODE v46 annotation. SRA Toolkit 3.1.1, minimap2 2.28, samtools 1.21, StringTie 2.2.1 (de novo and `-G` guided), IsoQuant, SQANTI3 v6.0.1, gffcompare 0.12.6. Alignment used splice-aware long-read mode (`minimap2 -ax splice:hq -uf`); runs were processed smallest-first across parallel workers.
+*[Citation to be added on publication.]*
 
-## Where the large data lives
+## Contact
 
-On cluster `alina`, under the user account:
-- Healthy: `/alina-data1/<account>/pacbio_healthy/` — `bam/` (sorted BAMs), `stringtie_denovo/` and `stringtie/` (per-run GTFs), `merged_820/` (final merged transcriptomes), `merged/` (earlier partial merge).
-- Disease: `/alina-data2/<account>/pacbio_disease/` — `bam_cancer/`, `bam_neuro/`, `stringtie_denovo/`, `stringtie_guided/`, `merged/`.
-
-The merged GTF files (StringTie-guided, IsoQuant) are gzipped under `pacbio_healthy/merged/share/`. They are too large to email; share by `scp` from alina to a cloud drive. BAMs and per-run GTFs stay on the cluster.
-
-## Status
-
-Healthy and disease arms: aligned, assembled (de novo and guided on the same samples), merged, and compared for novel-isoform loss and coordinate accuracy. SQANTI3, gffcompare and all figures have been rerun on the final 820-run healthy merges and the 731-run disease merges (`figures/final_820/`, `results/sqanti_category_counts.csv`, `presentation/PacBio_healthy_benchmark_updated.pptx`). The recount3 junction correction has not been run yet.
+Grigore Boldirev, Georgia State University
