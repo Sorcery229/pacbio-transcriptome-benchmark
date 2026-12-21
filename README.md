@@ -1,6 +1,6 @@
-# Reference bias in transcriptome assembly from human PacBio long-read RNA-seq
+# Are we ready to annotate the human transcriptome from empirical evidence alone?
 
-This repository accompanies the manuscript *[title to be added]*. It contains the sample lists, processed results, figures and code needed to reproduce the analyses.
+This repository accompanies the manuscript *Are we ready to annotate the human transcriptome from empirical evidence alone?* It contains the sample lists, processed results, figures and code needed to reproduce the analyses.
 
 ## Overview
 
